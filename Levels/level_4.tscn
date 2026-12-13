@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://oo8wbprhwm7l"]
+
+[ext_resource type="Texture2D" uid="uid://n3y6nvp6cb1t" path="res://Assets/Images/Texturelabs_Paper_300M.jpg" id="1_ujo87"]
+[ext_resource type="PackedScene" uid="uid://b7nm0qemf6p6r" path="res://UIs/GameUI/game_ui.tscn" id="2_hvgxt"]
+[ext_resource type="PackedScene" uid="uid://cbgt1rg3mw2ff" path="res://Levels/Base/base.tscn" id="3_waaef"]
+[ext_resource type="Resource" uid="uid://dh5dhtscy6wsm" path="res://Resources/level4.tres" id="4_ujo87"]
+[ext_resource type="PackedScene" uid="uid://bguk2hchasr36" path="res://Enemies/enemies_path.tscn" id="5_ben3k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nan74"]
+
+[sub_resource type="Curve2D" id="Curve2D_ujo87"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -313, -575, 0, 0, 0, 0, -733, -134, 0, 0, 0, 0, 360, 528, 0, 0, 0, 0, 830, 137, 0, 0, 0, 0, -313, -575)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_qnqw8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 296, -424, 0, 0, 0, 0, -726, 126, 0, 0, 0, 0, -265, 464, 0, 0, 0, 0, 903, -176, 0, 0, 0, 0, 296, -424)
+}
+point_count = 5
+
+[node name="Level4" type="Node" unique_id=1845325171]
+process_mode = 3
+
+[node name="BG" type="CanvasLayer" parent="." unique_id=1194575444]
+layer = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="BG" unique_id=1878553356]
+material = SubResource("ShaderMaterial_nan74")
+texture = ExtResource("1_ujo87")
+centered = false
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2088797848]
+
+[node name="GameUI" parent="UI" unique_id=1057868989 instance=ExtResource("2_hvgxt")]
+
+[node name="Blue" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="0" unique_id=1538653359]
+button_pressed = false
+
+[node name="Yellow" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="1" unique_id=380205148]
+button_pressed = true
+
+[node name="Red" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="2" unique_id=329902410]
+disabled = true
+
+[node name="Green" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="3" unique_id=313293444]
+disabled = true
+
+[node name="Purple" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="4" unique_id=264804657]
+disabled = true
+
+[node name="Orange" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="5" unique_id=1536649072]
+disabled = true
+
+[node name="Label" type="Label" parent="UI" unique_id=1670471978]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.5
+offset_top = -99.0
+offset_right = 304.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "You can change the Brush Size !!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+uppercase = true
+
+[node name="Base" parent="." unique_id=860495289 node_paths=PackedStringArray("enemies_path") instance=ExtResource("3_waaef")]
+self_data = ExtResource("4_ujo87")
+self_ink_max = Dictionary[String, float]({
+"blue": 40.0,
+"yellow": 30.0
+})
+self_current_ink = "yellow"
+enemies_path = {
+NodePath("../EnemiesPath2/PathFollow2D"): 50,
+NodePath("../EnemiesPath/PathFollow2D"): 50
+}
+
+[node name="EnemiesPath" parent="." unique_id=1695723118 instance=ExtResource("5_ben3k")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_ujo87")
+
+[node name="PathFollow2D" parent="EnemiesPath" index="0" unique_id=704882437]
+position = Vector2(-313, -575)
+
+[node name="EnemiesPath2" parent="." unique_id=758234354 instance=ExtResource("5_ben3k")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_qnqw8")
+
+[node name="PathFollow2D" parent="EnemiesPath2" index="0" unique_id=704882437]
+position = Vector2(296, -424)
+
+[editable path="UI/GameUI"]
+[editable path="Base"]
+[editable path="EnemiesPath"]
+[editable path="EnemiesPath2"]

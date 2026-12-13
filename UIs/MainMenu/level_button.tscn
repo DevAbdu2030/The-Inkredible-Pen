@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cvu5kyk5dx1br"]
+
+[ext_resource type="Script" uid="uid://bi5f22btd4vde" path="res://UIs/MainMenu/level_button.gd" id="1_mj0xu"]
+
+[node name="Level1" type="Button" unique_id=1641980795]
+custom_minimum_size = Vector2(300, 150)
+offset_right = 200.0
+offset_bottom = 100.0
+text = "Level"
+script = ExtResource("1_mj0xu")

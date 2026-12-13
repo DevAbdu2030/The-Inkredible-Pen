@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://crbum0nflq7fv"]
+
+[ext_resource type="AudioStream" uid="uid://dspelubccksko" path="res://Assets/Sounds/freesound_community-zombie_grunt-102981.mp3" id="1_rfh3u"]
+
+[node name="EnemiesSounds" type="AudioStreamPlayer2D" unique_id=403758301]
+stream = ExtResource("1_rfh3u")
+pitch_scale = 1.4
+bus = &"SFX"

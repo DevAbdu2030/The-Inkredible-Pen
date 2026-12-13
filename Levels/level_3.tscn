@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://db0f0psquuhsi"]
+
+[ext_resource type="Texture2D" uid="uid://n3y6nvp6cb1t" path="res://Assets/Images/Texturelabs_Paper_300M.jpg" id="1_padch"]
+[ext_resource type="PackedScene" uid="uid://b7nm0qemf6p6r" path="res://UIs/GameUI/game_ui.tscn" id="2_uwxw1"]
+[ext_resource type="PackedScene" uid="uid://cbgt1rg3mw2ff" path="res://Levels/Base/base.tscn" id="3_ay5qi"]
+[ext_resource type="Resource" uid="uid://brpett3iuwvsj" path="res://Resources/level3.tres" id="4_padch"]
+[ext_resource type="PackedScene" uid="uid://bguk2hchasr36" path="res://Enemies/enemies_path.tscn" id="5_ck3gp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nan74"]
+
+[sub_resource type="Curve2D" id="Curve2D_qnqw8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -8, -313, 0, 0, 0, 0, 399, 246, 0, 0, 0, 0, -393, 240, 0, 0, 0, 0, -8, -313)
+}
+point_count = 4
+
+[node name="Level3" type="Node" unique_id=1845325171]
+process_mode = 3
+
+[node name="BG" type="CanvasLayer" parent="." unique_id=1194575444]
+layer = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="BG" unique_id=1878553356]
+material = SubResource("ShaderMaterial_nan74")
+texture = ExtResource("1_padch")
+centered = false
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2088797848]
+
+[node name="GameUI" parent="UI" unique_id=1057868989 instance=ExtResource("2_uwxw1")]
+
+[node name="Yellow" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="1" unique_id=2132424432]
+disabled = true
+
+[node name="Red" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="2" unique_id=1355139474]
+disabled = true
+
+[node name="Green" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="3" unique_id=398500596]
+disabled = true
+
+[node name="Orange" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="4" unique_id=462387716]
+disabled = true
+
+[node name="Purple" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="5" unique_id=1711424211]
+disabled = true
+
+[node name="Small" parent="UI/GameUI/VBoxContainer/Sizes" parent_id_path=PackedInt32Array(1057868989, 474010824) index="0" unique_id=943764156]
+disabled = true
+
+[node name="Medium" parent="UI/GameUI/VBoxContainer/Sizes" parent_id_path=PackedInt32Array(1057868989, 474010824) index="1" unique_id=886621575]
+disabled = true
+button_pressed = false
+
+[node name="Big" parent="UI/GameUI/VBoxContainer/Sizes" parent_id_path=PackedInt32Array(1057868989, 474010824) index="2" unique_id=1694149078]
+button_pressed = true
+
+[node name="Base" parent="." unique_id=860495289 node_paths=PackedStringArray("enemies_path") instance=ExtResource("3_ay5qi")]
+self_data = ExtResource("4_padch")
+self_ink_max = Dictionary[String, float]({
+"blue": 20.0
+})
+self_current_brush_size = "big"
+enemies_path = {
+NodePath("../EnemiesPath/PathFollow2D"): 30
+}
+
+[node name="EnemiesPath" parent="." unique_id=1695723118 instance=ExtResource("5_ck3gp")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_qnqw8")
+
+[node name="PathFollow2D" parent="EnemiesPath" index="0" unique_id=704882437]
+position = Vector2(-8, -313)
+
+[editable path="UI/GameUI"]
+[editable path="Base"]
+[editable path="EnemiesPath"]

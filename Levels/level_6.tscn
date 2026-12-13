@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cjjrnbxdgfgsy"]
+
+[ext_resource type="Texture2D" uid="uid://n3y6nvp6cb1t" path="res://Assets/Images/Texturelabs_Paper_300M.jpg" id="1_5fc7w"]
+[ext_resource type="PackedScene" uid="uid://b7nm0qemf6p6r" path="res://UIs/GameUI/game_ui.tscn" id="2_6okxb"]
+[ext_resource type="PackedScene" uid="uid://cbgt1rg3mw2ff" path="res://Levels/Base/base.tscn" id="3_al66v"]
+[ext_resource type="Resource" uid="uid://c62ioh10oe0gq" path="res://Resources/level6.tres" id="4_5fc7w"]
+[ext_resource type="PackedScene" uid="uid://bguk2hchasr36" path="res://Enemies/enemies_path.tscn" id="5_qcwlp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nan74"]
+
+[sub_resource type="Curve2D" id="Curve2D_ujo87"]
+_data = {
+"points": PackedVector2Array(-366.98245, 358.4081, 366.98245, -358.4081, -311, -120, -314.2273, -417.9609, 314.2273, 417.9609, 256, -95)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_qnqw8"]
+_data = {
+"points": PackedVector2Array(-326.34003, -503.6577, 326.34003, 503.6577, -443, -17, -454.6124, 490.45322, 454.6124, -490.45322, 363, 16)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_gy5r3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 438, -21, 0, 0, 0, 0, 927, -20)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_k70mh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -489, -15, 0, 0, 0, 0, -1002, -29)
+}
+point_count = 2
+
+[node name="Level6" type="Node" unique_id=1845325171]
+process_mode = 3
+
+[node name="BG" type="CanvasLayer" parent="." unique_id=1194575444]
+layer = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="BG" unique_id=1878553356]
+material = SubResource("ShaderMaterial_nan74")
+texture = ExtResource("1_5fc7w")
+centered = false
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2088797848]
+
+[node name="GameUI" parent="UI" unique_id=1057868989 instance=ExtResource("2_6okxb")]
+
+[node name="Blue" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="0" unique_id=1538653359]
+button_pressed = false
+
+[node name="Red" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="2" unique_id=329902410]
+button_pressed = true
+
+[node name="Green" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="3" unique_id=313293444]
+disabled = true
+
+[node name="Purple" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="4" unique_id=264804657]
+disabled = true
+
+[node name="Orange" parent="UI/GameUI/VBoxContainer/Colors" parent_id_path=PackedInt32Array(1057868989, 1632000853) index="5" unique_id=1536649072]
+disabled = true
+
+[node name="Base" parent="." unique_id=860495289 node_paths=PackedStringArray("enemies_path") instance=ExtResource("3_al66v")]
+self_data = ExtResource("4_5fc7w")
+self_ink_max = Dictionary[String, float]({
+"blue": 50.0,
+"red": 40.0,
+"yellow": 40.0
+})
+self_current_ink = "red"
+enemies_path = {
+NodePath("../EnemiesPath2/PathFollow2D"): 25,
+NodePath("../EnemiesPath/PathFollow2D"): 25,
+NodePath("../EnemiesPath3/PathFollow2D"): 25,
+NodePath("../EnemiesPath4/PathFollow2D"): 25
+}
+
+[node name="EnemiesPath" parent="." unique_id=1695723118 instance=ExtResource("5_qcwlp")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_ujo87")
+
+[node name="PathFollow2D" parent="EnemiesPath" index="0" unique_id=704882437]
+position = Vector2(-311, -120)
+
+[node name="EnemiesPath2" parent="." unique_id=758234354 instance=ExtResource("5_qcwlp")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_qnqw8")
+
+[node name="PathFollow2D" parent="EnemiesPath2" index="0" unique_id=704882437]
+position = Vector2(-443, -17)
+
+[node name="EnemiesPath3" parent="." unique_id=1463242891 instance=ExtResource("5_qcwlp")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_gy5r3")
+
+[node name="PathFollow2D" parent="EnemiesPath3" index="0" unique_id=704882437]
+position = Vector2(438, -21)
+
+[node name="EnemiesPath4" parent="." unique_id=1005674863 instance=ExtResource("5_qcwlp")]
+position = Vector2(960, 540)
+curve = SubResource("Curve2D_k70mh")
+
+[node name="PathFollow2D" parent="EnemiesPath4" index="0" unique_id=704882437]
+position = Vector2(-489, -15)
+
+[editable path="UI/GameUI"]
+[editable path="Base"]
+[editable path="EnemiesPath"]
+[editable path="EnemiesPath2"]
+[editable path="EnemiesPath3"]
+[editable path="EnemiesPath4"]

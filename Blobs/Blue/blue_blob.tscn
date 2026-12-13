@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://d20sehblhd1r"]
+
+[ext_resource type="Script" uid="uid://bnvt5idvm5w2r" path="res://Blobs/Blue/blue_blob.gd" id="1_ctm81"]
+[ext_resource type="Shader" uid="uid://br0oyduxo5w5h" path="res://Enemies/Base/paper.gdshader" id="2_4ivgy"]
+[ext_resource type="Texture2D" uid="uid://dcts121f3mju" path="res://Assets/Images/ink1.svg" id="2_i43vi"]
+[ext_resource type="Texture2D" uid="uid://drhnhsd3neemf" path="res://Assets/Images/ink2.svg" id="3_4ivgy"]
+[ext_resource type="Texture2D" uid="uid://cwwby73blqvxe" path="res://Assets/Images/ink3.svg" id="4_6hi88"]
+[ext_resource type="PackedScene" uid="uid://d4h17wrd2tirb" path="res://Components/visible_on_screen.tscn" id="6_6hi88"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_07r83"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4ivgy"]
+noise = SubResource("FastNoiseLite_07r83")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ks5ka"]
+shader = ExtResource("2_4ivgy")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 4.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_4ivgy")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0du3d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i43vi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4ivgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6hi88")
+}],
+"loop": 0,
+"name": &"inks",
+"speed": 1.0
+}]
+
+[sub_resource type="Curve" id="Curve_0du3d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_4ivgy"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_i43vi"]
+resource_name = "Attacking"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShapeHolder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(2, -2, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(20, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShapeHolder:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(2, -2, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.5), Vector2(0.5, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6hi88"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShapeHolder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShapeHolder:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mfh2h"]
+_data = {
+&"Default": SubResource("Animation_i43vi"),
+&"RESET": SubResource("Animation_6hi88")
+}
+
+[node name="BlueBlob" type="Area2D" unique_id=1762783020 node_paths=PackedStringArray("self_shape", "self_shape_holder", "self_collision", "detector_area", "detector_collision", "anim", "trail")]
+process_mode = 1
+top_level = true
+collision_layer = 2
+collision_mask = 4
+collision_priority = 2.0
+input_pickable = false
+priority = 2
+script = ExtResource("1_ctm81")
+self_shape = NodePath("ShapeHolder/Shape")
+self_shape_holder = NodePath("ShapeHolder")
+self_collision = NodePath("CollisionShape2D")
+self_max_distance = 750.0
+detector_area = NodePath("Detector")
+detector_collision = NodePath("Detector/CollisionShape2D")
+anim = NodePath("AnimationPlayer")
+trail = NodePath("ShapeHolder/Shape/Trail")
+
+[node name="ShapeHolder" type="Node2D" parent="." unique_id=486743927]
+
+[node name="Shape" type="AnimatedSprite2D" parent="ShapeHolder" unique_id=236096686]
+modulate = Color(0.176, 0.239, 0.443, 1)
+material = SubResource("ShaderMaterial_ks5ka")
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("SpriteFrames_0du3d")
+animation = &"inks"
+
+[node name="Trail" type="CPUParticles2D" parent="ShapeHolder/Shape" unique_id=820340449]
+show_behind_parent = true
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("2_i43vi")
+gravity = Vector2(0, 0)
+scale_amount_min = 0.16
+scale_amount_max = 0.16
+scale_amount_curve = SubResource("Curve_0du3d")
+color_ramp = SubResource("Gradient_4ivgy")
+
+[node name="VisibleOnScreen" parent="ShapeHolder" unique_id=1872506800 node_paths=PackedStringArray("nodes") instance=ExtResource("6_6hi88")]
+rect = Rect2(-15, -15, 30, 30)
+nodes = [NodePath("../Shape")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1957704835]
+
+[node name="Detector" type="Area2D" parent="." unique_id=1961121882]
+collision_layer = 0
+collision_mask = 4
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=1509679596]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1244360968]
+libraries/ = SubResource("AnimationLibrary_mfh2h")
+
+[connection signal="area_entered" from="Detector" to="." method="_on_detector_area_entered"]
+[connection signal="area_exited" from="Detector" to="." method="_on_detector_area_exited"]

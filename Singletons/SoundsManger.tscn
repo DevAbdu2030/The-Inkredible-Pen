@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dnm3p5n42u687"]
+
+[ext_resource type="Script" uid="uid://b4lbj30w0psap" path="res://Singletons/sounds_manger.gd" id="1_62kwg"]
+[ext_resource type="PackedScene" uid="uid://cq32l50ty2g7d" path="res://Blobs/attacking_sounds.tscn" id="2_2o5x1"]
+[ext_resource type="PackedScene" uid="uid://b1ipc040rrls8" path="res://Blobs/Orange/exploding_sounds.tscn" id="3_q0sfb"]
+[ext_resource type="PackedScene" uid="uid://bf8yn0ms8bp25" path="res://Blobs/drawing_sounds.tscn" id="4_q0sfb"]
+[ext_resource type="PackedScene" uid="uid://crbum0nflq7fv" path="res://Enemies/enemies_sounds.tscn" id="5_q6vaq"]
+
+[node name="SoundsManger" type="Node" unique_id=1554506841]
+process_mode = 3
+script = ExtResource("1_62kwg")
+limits = Dictionary[PackedScene, int]({
+ExtResource("2_2o5x1"): 10,
+ExtResource("3_q0sfb"): 2,
+ExtResource("5_q6vaq"): 10
+})
+attacking_sounds = ExtResource("2_2o5x1")
+exploding_sounds = ExtResource("3_q0sfb")
+drawing_sounds = ExtResource("4_q0sfb")
+enemies_sounds = ExtResource("5_q6vaq")

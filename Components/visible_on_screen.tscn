@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d4h17wrd2tirb"]
+
+[ext_resource type="Script" uid="uid://ciwk1p47qdo0d" path="res://Components/visible_on_screen.gd" id="1_bs1gu"]
+
+[node name="VisibleOnScreen" type="VisibleOnScreenNotifier2D" unique_id=1872506800]
+process_mode = 3
+script = ExtResource("1_bs1gu")

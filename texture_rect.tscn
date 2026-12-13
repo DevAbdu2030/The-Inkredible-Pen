@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cn18pngbs0nl8"]
+
+[ext_resource type="Texture2D" uid="uid://n3y6nvp6cb1t" path="res://Assets/Images/Texturelabs_Paper_300M.jpg" id="1_ek34n"]
+[ext_resource type="Texture2D" uid="uid://b77j5gejp8cvd" path="res://Assets/Inky/Inky Default.svg" id="2_1tmsk"]
+[ext_resource type="Theme" uid="uid://blmh7tdcsr6ho" path="res://Theme/default.tres" id="3_rr6jd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qm4kx"]
+content_margin_left = 50.0
+content_margin_top = 50.0
+content_margin_bottom = 50.0
+bg_color = Color(0.9097885, 0.90483713, 0.89658767, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.45882353, 0.6039216, 0.5921569, 1)
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 75
+corner_radius_bottom_left = 75
+
+[node name="TextureRect" type="TextureRect" unique_id=1119796213]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_ek34n")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1098583747]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 109.0
+offset_right = 1167.0
+offset_bottom = 840.0
+texture = ExtResource("2_1tmsk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1351062755]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 40.0
+offset_right = 642.0
+offset_bottom = 579.0
+theme = ExtResource("3_rr6jd")
+theme_override_colors/default_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+theme_override_font_sizes/normal_font_size = 183
+theme_override_styles/normal = SubResource("StyleBoxFlat_qm4kx")
+resource_access_flags = 0
+bbcode_enabled = true
+text = "[color=#2d3d71ff]The[/color]
+[color=#a3383aff]Inkredible[/color]
+[color=#f6af2fff]Pen[/color]"
+resize_font_to_fit = true
+maximum_font_size = 200

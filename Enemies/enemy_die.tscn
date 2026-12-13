@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cedat8ba3bdhr"]
+
+[ext_resource type="Texture2D" uid="uid://cywcra8yg7dy2" path="res://Enemies/Base/head.svg" id="1_ttly0"]
+[ext_resource type="Script" uid="uid://momkyyuh5c3g" path="res://Blobs/hit.gd" id="2_lrpi0"]
+
+[sub_resource type="Curve" id="Curve_dfg1a"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_eepui"]
+colors = PackedColorArray(1, 1, 1, 0.7490196, 1, 1, 1, 0)
+
+[node name="EnemyDie" type="CPUParticles2D" unique_id=932812841]
+process_mode = 1
+emitting = false
+amount = 1
+texture = ExtResource("1_ttly0")
+lifetime = 5.0
+one_shot = true
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 75.0
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+split_scale = true
+scale_curve_x = null
+scale_curve_y = SubResource("Curve_dfg1a")
+color_ramp = SubResource("Gradient_eepui")
+script = ExtResource("2_lrpi0")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

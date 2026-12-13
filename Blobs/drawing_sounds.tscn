@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bf8yn0ms8bp25"]
+
+[ext_resource type="AudioStream" uid="uid://in0w6re44h8d" path="res://Assets/Sounds/u_9kvcihzjc7-squashwo-gua-plants-vs-zombies-hmm-383643.mp3" id="1_et2yb"]
+
+[node name="DrawingSounds" type="AudioStreamPlayer2D" unique_id=68094622]
+stream = ExtResource("1_et2yb")
+bus = &"SFX"

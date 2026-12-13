@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bguk2hchasr36"]
+
+[ext_resource type="Script" uid="uid://bmfn3ni456j4s" path="res://Enemies/enemies_path.gd" id="1_0qybt"]
+
+[node name="EnemiesPath" type="Path2D" unique_id=1695723118 node_paths=PackedStringArray("path_follow")]
+script = ExtResource("1_0qybt")
+path_follow = NodePath("PathFollow2D")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=704882437]
+rotates = false
+cubic_interp = false
+loop = false

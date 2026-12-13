@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://u5aictewigbf"]
+
+[ext_resource type="Script" uid="uid://6a6vkpmfxngp" path="res://Resources/level_data.gd" id="1_jyrc7"]
+
+[resource]
+script = ExtResource("1_jyrc7")
+max_blobs_count = 20
+metadata/_custom_type_script = "uid://6a6vkpmfxngp"

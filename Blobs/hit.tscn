@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ft2bdoy2745a"]
+
+[ext_resource type="Texture2D" uid="uid://dcts121f3mju" path="res://Assets/Images/ink1.svg" id="1_qsaym"]
+[ext_resource type="Script" uid="uid://momkyyuh5c3g" path="res://Blobs/hit.gd" id="2_f7a4o"]
+
+[sub_resource type="Curve" id="Curve_f7a4o"]
+_data = [Vector2(0.01271186, 1), 0.0, 0.0, 0, 0, Vector2(0.6440678, 0.7345133), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_eepui"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Hit" type="CPUParticles2D" unique_id=932812841]
+process_mode = 1
+emitting = false
+amount = 16
+texture = ExtResource("1_qsaym")
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 75.0
+scale_amount_min = 0.16
+scale_amount_max = 0.16
+scale_amount_curve = SubResource("Curve_f7a4o")
+color_ramp = SubResource("Gradient_eepui")
+script = ExtResource("2_f7a4o")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

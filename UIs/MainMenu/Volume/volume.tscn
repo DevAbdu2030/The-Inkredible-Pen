@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bk14tphcn0apj"]
+
+[ext_resource type="Script" uid="uid://ddnmhkjgtvetd" path="res://UIs/MainMenu/Volume/volume.gd" id="1_dlw58"]
+
+[node name="Volume" type="HBoxContainer" unique_id=243628960]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dlw58")
+
+[node name="Name" type="Label" parent="." unique_id=1245061335]
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="." unique_id=148270401]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 20
+max_value = 0.5
+step = 0.01

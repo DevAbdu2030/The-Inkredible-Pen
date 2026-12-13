@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cbgt1rg3mw2ff"]
+
+[ext_resource type="Script" uid="uid://bi7qgp5n0lmra" path="res://Levels/Base/base.gd" id="1_2nvvy"]
+[ext_resource type="Texture2D" uid="uid://b77j5gejp8cvd" path="res://Assets/Inky/Inky Default.svg" id="4_1xcqy"]
+[ext_resource type="PackedScene" uid="uid://b2ycr78pqek7f" path="res://Components/zooming_component.tscn" id="4_ixbyd"]
+[ext_resource type="Texture2D" uid="uid://dk3k42afet7f3" path="res://Assets/Inky/Inky Drawing Side 3.svg" id="5_ps7fb"]
+[ext_resource type="Texture2D" uid="uid://bb6h0wov8n58g" path="res://Assets/Inky/Inky Drawing Side 1.svg" id="6_42hun"]
+[ext_resource type="Texture2D" uid="uid://djklo670qnhmp" path="res://Assets/Images/plastic_monobloc_chair_01-3498005493.png" id="6_dsjo7"]
+[ext_resource type="Texture2D" uid="uid://cdcblpoy6q4q0" path="res://Assets/Inky/Inky Drawing Side 2.svg" id="7_s64ld"]
+[ext_resource type="Texture2D" uid="uid://ckoqhjxhw82af" path="res://Assets/Inky/Inky Angry.svg" id="8_ps7fb"]
+[ext_resource type="Texture2D" uid="uid://b0quwbklu4lqe" path="res://Assets/Images/5052089333581_3_Z-1300436129.png" id="11_0e5br"]
+[ext_resource type="PackedScene" uid="uid://bavv6c1bq5hpc" path="res://Components/drawing_component.tscn" id="13_86vps"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0du3d"]
+radius = 52.009613
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0du3d"]
+animations = [{
+"frames": [{
+"duration": 1.7,
+"texture": ExtResource("4_1xcqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ps7fb")
+}, {
+"duration": 0.7,
+"texture": ExtResource("6_42hun")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_s64ld")
+}],
+"loop": 2,
+"name": &"drawing",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ps7fb")
+}],
+"loop": 0,
+"name": &"lose",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1xcqy")
+}],
+"loop": 0,
+"name": &"win",
+"speed": 0.0
+}]
+
+[node name="Base" type="Node2D" unique_id=860495289 node_paths=PackedStringArray("blobs_holder", "enemies_holder", "winning_bar", "inky_sprite", "dead_blobs", "camera")]
+script = ExtResource("1_2nvvy")
+blobs_holder = NodePath("Blobs")
+enemies_holder = NodePath("Enemies")
+winning_bar = NodePath("Safe/WinningBar")
+inky_sprite = NodePath("Safe/Pen")
+dead_blobs = NodePath("DeadBlobs")
+camera = NodePath("Camera2D")
+
+[node name="DeadBlobs" type="Node2D" parent="." unique_id=1477974088]
+
+[node name="Safe" type="Area2D" parent="." unique_id=123766125]
+position = Vector2(960, 540)
+collision_layer = 0
+collision_mask = 4
+input_pickable = false
+monitorable = false
+
+[node name="WinningBar" type="ProgressBar" parent="Safe" unique_id=1108091183]
+process_mode = 1
+custom_minimum_size = Vector2(300, 50)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.5
+offset_top = -147.5
+offset_right = 151.5
+offset_bottom = -97.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Safe" unique_id=893159144]
+shape = SubResource("CircleShape2D_0du3d")
+
+[node name="Chair" type="Sprite2D" parent="Safe" unique_id=1214191911]
+position = Vector2(-4.999998, 34)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_dsjo7")
+flip_h = true
+
+[node name="Pen" type="AnimatedSprite2D" parent="Safe" unique_id=620769265]
+scale = Vector2(0.105, 0.105)
+sprite_frames = SubResource("SpriteFrames_0du3d")
+animation = &"drawing"
+
+[node name="Painting" type="Sprite2D" parent="Safe" unique_id=144380523]
+position = Vector2(-94.99999, 16.999996)
+scale = Vector2(0.45999998, 0.45999998)
+texture = ExtResource("11_0e5br")
+
+[node name="Ending" type="Label" parent="Safe" unique_id=1260377231]
+visible = false
+offset_left = -86.0
+offset_top = 116.0
+offset_right = 72.0
+offset_bottom = 169.0
+text = ":)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Enemies" type="Node2D" parent="." unique_id=694192076]
+
+[node name="Blobs" type="Node2D" parent="." unique_id=1554724121]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=467551853]
+position = Vector2(960, 540)
+process_callback = 0
+limit_enabled = false
+limit_left = -200
+limit_top = -200
+limit_right = 2120
+limit_bottom = 1280
+limit_smoothed = true
+position_smoothing_speed = 10.0
+
+[node name="ZoomingComponent" parent="." unique_id=530206408 node_paths=PackedStringArray("camera") instance=ExtResource("4_ixbyd")]
+camera = NodePath("../Camera2D")
+zooming_value = Vector2(0.3, 0.3)
+zooming_value_min = Vector2(0.2, 0.2)
+
+[node name="DrawingComponent" parent="." unique_id=1919625654 instance=ExtResource("13_86vps")]
+
+[connection signal="child_entered_tree" from="DeadBlobs" to="." method="_on_dead_blobs_child_entered_tree"]
+[connection signal="area_entered" from="Safe" to="." method="_on_safe_area_entered"]

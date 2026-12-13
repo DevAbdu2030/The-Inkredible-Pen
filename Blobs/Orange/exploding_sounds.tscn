@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b1ipc040rrls8"]
+
+[ext_resource type="AudioStream" uid="uid://bvhj4f8l1q1te" path="res://Assets/Sounds/freesound_community-splat2ogg-14668.mp3" id="1_ffa2w"]
+
+[node name="ExplodingSounds" type="AudioStreamPlayer2D" unique_id=1607546495]
+stream = ExtResource("1_ffa2w")
+volume_db = -10.0
+bus = &"SFX"

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bbg7c6tc36rq1"]
+
+[ext_resource type="Script" uid="uid://duagrhbje0pwi" path="res://UIs/MainMenu/main_menu.gd" id="1_24wiu"]
+[ext_resource type="Texture2D" uid="uid://n3y6nvp6cb1t" path="res://Assets/Images/Texturelabs_Paper_300M.jpg" id="2_7scjd"]
+[ext_resource type="PackedScene" uid="uid://cvu5kyk5dx1br" path="res://UIs/MainMenu/level_button.tscn" id="2_gy0yw"]
+[ext_resource type="PackedScene" uid="uid://bk14tphcn0apj" path="res://UIs/MainMenu/Volume/volume.tscn" id="4_ha0ye"]
+
+[node name="MainMenu" type="Control" unique_id=480002446]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_24wiu")
+
+[node name="BG" type="TextureRect" parent="." unique_id=970519966]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1446.0
+texture = ExtResource("2_7scjd")
+
+[node name="Quit" type="Button" parent="." unique_id=2104556997]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+offset_left = 43.0
+offset_top = 61.0
+offset_right = 243.0
+offset_bottom = 161.0
+text = "Quit"
+
+[node name="Levels" type="VBoxContainer" parent="." unique_id=1921035899]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -825.0
+offset_top = -383.0
+offset_right = 825.0
+offset_bottom = 383.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Blue Levels" type="HBoxContainer" parent="Levels" unique_id=292232876]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Level1" parent="Levels/Blue Levels" unique_id=1975699814 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Level2" parent="Levels/Blue Levels" unique_id=989798021 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Level3" parent="Levels/Blue Levels" unique_id=72806162 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Row1" type="HBoxContainer" parent="Levels" unique_id=1628042627]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Yellow Levels" type="HBoxContainer" parent="Levels/Row1" unique_id=414104175]
+layout_mode = 2
+theme_override_constants/separation = 150
+
+[node name="Level4" parent="Levels/Row1/Yellow Levels" unique_id=1972822338 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Level5" parent="Levels/Row1/Yellow Levels" unique_id=1501310470 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Red Levels" type="HBoxContainer" parent="Levels/Row1" unique_id=2080301579]
+layout_mode = 2
+theme_override_constants/separation = 150
+
+[node name="Level6" parent="Levels/Row1/Red Levels" unique_id=1734902803 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Level7" parent="Levels/Row1/Red Levels" unique_id=863406898 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Green Levels" type="HBoxContainer" parent="Levels" unique_id=556221727]
+layout_mode = 2
+alignment = 1
+
+[node name="Level8" parent="Levels/Green Levels" unique_id=1730845220 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Purple Levels" type="HBoxContainer" parent="Levels" unique_id=1890778965]
+layout_mode = 2
+theme_override_constants/separation = 300
+alignment = 1
+
+[node name="Level9" parent="Levels/Purple Levels" unique_id=1862286978 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Level10" parent="Levels/Purple Levels" unique_id=2002184308 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="Orange Levels" type="HBoxContainer" parent="Levels" unique_id=731726689]
+layout_mode = 2
+alignment = 1
+
+[node name="Level11" parent="Levels/Orange Levels" unique_id=1787964506 instance=ExtResource("2_gy0yw")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=841081015]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 112.0
+offset_top = -206.0
+offset_right = 712.0
+offset_bottom = -96.0
+grow_vertical = 0
+
+[node name="SFX" parent="VBoxContainer" unique_id=148270401 instance=ExtResource("4_ha0ye")]
+layout_mode = 2
+
+[node name="UI" parent="VBoxContainer" unique_id=243628960 instance=ExtResource("4_ha0ye")]
+layout_mode = 2
+
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

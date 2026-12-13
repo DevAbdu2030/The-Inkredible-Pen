@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bavv6c1bq5hpc"]
+
+[ext_resource type="Script" uid="uid://dcg188rvul8ag" path="res://Components/drawing_component.gd" id="1_pd821"]
+
+[node name="DrawingComponent" type="Node2D" unique_id=1713747246]
+process_mode = 2
+script = ExtResource("1_pd821")

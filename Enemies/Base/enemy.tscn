@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://mojg34dby3gw"]
+
+[ext_resource type="Script" uid="uid://4hp1mh4fx4qc" path="res://Enemies/Base/enemy.gd" id="1_ig1kf"]
+[ext_resource type="Texture2D" uid="uid://u73o7op3rtxp" path="res://Enemies/Base/body.svg" id="2_jhvkd"]
+[ext_resource type="Texture2D" uid="uid://cywcra8yg7dy2" path="res://Enemies/Base/head.svg" id="3_oys17"]
+[ext_resource type="PackedScene" uid="uid://d4h17wrd2tirb" path="res://Components/visible_on_screen.tscn" id="5_oys17"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0du3d"]
+radius = 16.0
+height = 42.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0du3d"]
+radius = 86.09297
+
+[sub_resource type="Animation" id="Animation_xbchs"]
+resource_name = "Attacking"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape/Head:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -40), Vector2(0, 20)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape:rotation")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_sound"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_a6rrm"]
+resource_name = "Moving"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape:rotation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-0.17453292519943295, 0.2617993877991494]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape/Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bvv0e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape/Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bvv0e"]
+_data = {
+&"Attacking": SubResource("Animation_xbchs"),
+&"Moving": SubResource("Animation_a6rrm"),
+&"RESET": SubResource("Animation_bvv0e")
+}
+
+[node name="Enemy" type="Area2D" unique_id=1316733842 node_paths=PackedStringArray("attacking_timer", "self_shape", "detector_area", "detector_collision", "anim", "poison_timer", "fire_timer", "slowness_timer", "venom_timer")]
+process_mode = 1
+collision_layer = 4
+collision_mask = 2
+collision_priority = 2.0
+input_pickable = false
+priority = 2
+script = ExtResource("1_ig1kf")
+attacking_damage = 1.0
+attacking_rate = 1.0
+attacking_timer = NodePath("Attacking")
+self_shape = NodePath("Shape")
+detector_area = NodePath("Detector")
+detector_collision = NodePath("Detector/CollisionPolygon2D")
+anim = NodePath("AnimationPlayer")
+poison_timer = NodePath("Poison")
+fire_timer = NodePath("Fire")
+slowness_timer = NodePath("Slowness")
+venom_timer = NodePath("Venom")
+
+[node name="Shape" type="Node2D" parent="." unique_id=675419543]
+position = Vector2(0, -1)
+scale = Vector2(0.2, 0.2)
+
+[node name="Body" type="Sprite2D" parent="Shape" unique_id=1048169855]
+use_parent_material = true
+texture = ExtResource("2_jhvkd")
+
+[node name="Head" type="Sprite2D" parent="Shape" unique_id=2069554394]
+use_parent_material = true
+texture = ExtResource("3_oys17")
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="." unique_id=191953698]
+shape = SubResource("CapsuleShape2D_0du3d")
+
+[node name="Detector" type="Area2D" parent="." unique_id=501251646]
+collision_layer = 0
+collision_mask = 2
+input_pickable = false
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Detector" unique_id=1873849624]
+shape = SubResource("CircleShape2D_0du3d")
+
+[node name="Attacking" type="Timer" parent="." unique_id=855855724]
+process_callback = 0
+
+[node name="Poison" type="Timer" parent="." unique_id=1936126606]
+process_callback = 0
+one_shot = true
+
+[node name="Venom" type="Timer" parent="." unique_id=1637375441]
+process_callback = 0
+wait_time = 0.25
+one_shot = true
+
+[node name="Fire" type="Timer" parent="." unique_id=897323838]
+process_callback = 0
+wait_time = 0.5
+one_shot = true
+
+[node name="Slowness" type="Timer" parent="." unique_id=1252388004]
+process_callback = 0
+wait_time = 5.0
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1364233868]
+libraries/ = SubResource("AnimationLibrary_bvv0e")
+
+[node name="VisibleOnScreen" parent="." unique_id=1872506800 node_paths=PackedStringArray("nodes") instance=ExtResource("5_oys17")]
+rect = Rect2(-22, -21, 45, 44)
+nodes = [NodePath("../Shape")]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="area_entered" from="Detector" to="." method="_on_detector_area_entered"]
+[connection signal="area_exited" from="Detector" to="." method="_on_detector_area_exited"]
+[connection signal="timeout" from="Attacking" to="." method="_on_attacking_timeout"]
+[connection signal="timeout" from="Poison" to="." method="_on_poison_timeout"]
+[connection signal="timeout" from="Venom" to="." method="_on_venom_timeout"]
+[connection signal="timeout" from="Fire" to="." method="_on_fire_timeout"]
+[connection signal="timeout" from="Slowness" to="." method="_on_slowness_timeout"]

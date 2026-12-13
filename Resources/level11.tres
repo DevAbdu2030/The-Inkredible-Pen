@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bni4yb3qamxh2"]
+
+[ext_resource type="Script" uid="uid://6a6vkpmfxngp" path="res://Resources/level_data.gd" id="1_4ohnm"]
+
+[resource]
+script = ExtResource("1_4ohnm")
+max_blobs_count = 480
+drawing_time = 120.0
+winning_time = 75.0
+metadata/_custom_type_script = "uid://6a6vkpmfxngp"

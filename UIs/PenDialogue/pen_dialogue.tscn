@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dpofivuqfbg5r"]
+
+[ext_resource type="Script" uid="uid://ul0udfhrr0ae" path="res://UIs/PenDialogue/pen_dialogue.gd" id="1_klcu2"]
+[ext_resource type="Texture2D" uid="uid://n3y6nvp6cb1t" path="res://Assets/Images/Texturelabs_Paper_300M.jpg" id="1_nuiat"]
+[ext_resource type="Texture2D" uid="uid://b77j5gejp8cvd" path="res://Assets/Inky/Inky Default.svg" id="2_7avip"]
+[ext_resource type="Texture2D" uid="uid://ckoqhjxhw82af" path="res://Assets/Inky/Inky Angry.svg" id="3_vscix"]
+[ext_resource type="AudioStream" uid="uid://in0w6re44h8d" path="res://Assets/Sounds/u_9kvcihzjc7-squashwo-gua-plants-vs-zombies-hmm-383643.mp3" id="4_011l6"]
+[ext_resource type="Texture2D" uid="uid://eedef3xii3ao" path="res://Assets/Inky/Inky Looking Side.svg" id="4_vscix"]
+[ext_resource type="Theme" uid="uid://blmh7tdcsr6ho" path="res://Theme/default.tres" id="6_tdjot"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tdjot"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("4_011l6")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2l3if"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("4_011l6")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_frq1j"]
+random_pitch = 1.587401
+streams_count = 1
+stream_0/stream = ExtResource("4_011l6")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_011l6"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("4_011l6")
+
+[node name="PenDialogue" type="Control" unique_id=247174905 node_paths=PackedStringArray("dialogue", "pen", "next")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_klcu2")
+dialogue = NodePath("Dialogue")
+pen = NodePath("Pen")
+next = NodePath("Next")
+
+[node name="BG" type="TextureRect" parent="." unique_id=195461229]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_nuiat")
+
+[node name="Pen" type="TextureButton" parent="." unique_id=1732951811]
+layout_mode = 0
+offset_left = 1377.0
+offset_top = 17.0
+offset_right = 1904.0
+offset_bottom = 604.0
+theme = ExtResource("6_tdjot")
+theme_override_sounds/focus_sound = SubResource("AudioStreamRandomizer_tdjot")
+theme_override_sounds/hover_sound = SubResource("AudioStreamRandomizer_2l3if")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_frq1j")
+theme_override_sounds/pressed_disabled_sound = SubResource("AudioStreamRandomizer_011l6")
+texture_normal = ExtResource("2_7avip")
+texture_pressed = ExtResource("3_vscix")
+texture_hover = ExtResource("4_vscix")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Next" type="Button" parent="." unique_id=2070278779]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -413.0
+offset_top = -230.0
+offset_right = -113.0
+offset_bottom = -80.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("6_tdjot")
+text = "Sneaky Button"
+
+[node name="Dialogue" type="RichTextLabel" parent="." unique_id=550017266]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 186.0
+offset_right = 1306.0
+offset_bottom = 950.0
+theme_override_colors/default_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+theme_override_font_sizes/normal_font_size = 60
+resource_access_flags = 0
+bbcode_enabled = true
+text = "Hi!!!
+I'm [wave]The [rainbow speed=0.1]Inkredible[/rainbow] Pen[/wave], and you are my [shake]Sidekick[/shake].
+I will give you a copy of me.
+With my [rainbow speed=0.1][wave]Inkredible[/wave][/rainbow] Power, you will protect me, while I'm [shake]Drawing...
+[/shake]
+Good Luck :)"
+fit_content = true
+scroll_active = false
+shortcut_keys_enabled = false
+vertical_alignment = 1

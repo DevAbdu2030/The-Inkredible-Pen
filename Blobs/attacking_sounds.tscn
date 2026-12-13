@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cq32l50ty2g7d"]
+
+[ext_resource type="AudioStream" uid="uid://dqdji2p1ybdqh" path="res://Assets/Sounds/floraphonic-slime-squish-5-218569.mp3" id="1_h8t26"]
+[ext_resource type="AudioStream" uid="uid://bt7n0tyb1fgxw" path="res://Assets/Sounds/floraphonic-slime-splatter-1-220262.mp3" id="2_edjkw"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_o0xub"]
+random_pitch = 1.7817973
+streams_count = 2
+stream_0/stream = ExtResource("1_h8t26")
+stream_1/stream = ExtResource("2_edjkw")
+
+[node name="AttackingSounds" type="AudioStreamPlayer2D" unique_id=1179613529]
+stream = SubResource("AudioStreamRandomizer_o0xub")
+volume_db = -15.0
+bus = &"SFX"
